@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Полігон — Анімація на JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Танкобудування Німеччини: Від WWII до сьогодення</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Головна (Leopard 2)</a></li>
+            <li><a href="ww2.html">Друга світова</a></li>
+            <li><a href="coldwar.html">Холодна війна</a></li>
+            <li><a href="modern.html">Майбутнє (KF51)</a></li>
+            <li><a href="evolution.html">Еволюція</a></li>
+            <li><a href="animation.html" class="active">Полігон (JS)</a></li>
+            <li><a href="game.html">8-біт Танчики</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2>Випробувальний полігон (Керування анімацією)</h2>
+        <p>Використовуйте кнопки нижче для запуску руху танка, зміни швидкості та стрільби по мішені.</p>
+
+        <div class="controls">
+            <button class="btn" id="btnStart">▶ Старт</button>
+            <button class="btn" id="btnStop">⏸ Пауза</button>
+            <button class="btn" id="btnSpeed">⚡ Швидкість: 1x</button>
+            <button class="btn btn-danger" id="btnFire">💥 Постріл</button>
+            <button class="btn" id="btnReset">🔄 Скинути</button>
+        </div>
+
+        <p id="statusText"><strong>Статус:</strong> Танк очікує наказу.</p>
+
+        <div class="range-field" id="field">
+            <div id="tank">
+                <div class="tank-turret">
+                    <div class="tank-barrel"></div>
+                </div>
+                <div class="tank-hull"></div>
+                <div class="tank-tracks"></div>
+            </div>
+            <div id="shell"></div>
+            <div id="target"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Лабораторна робота №5 | Виконував Яблуновський І. Є.</p>
+    </footer>
+
+    <script src="anim.js"></script>
+</body>
+</html>

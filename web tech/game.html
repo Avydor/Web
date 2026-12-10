@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8-біт Танчики — Міні-гра на JS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Танкобудування Німеччини: Від WWII до сьогодення</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Головна (Leopard 2)</a></li>
+            <li><a href="ww2.html">Друга світова</a></li>
+            <li><a href="coldwar.html">Холодна війна</a></li>
+            <li><a href="modern.html">Майбутнє (KF51)</a></li>
+            <li><a href="evolution.html">Еволюція</a></li>
+            <li><a href="animation.html">Полігон (JS)</a></li>
+            <li><a href="game.html" class="active">8-біт Танчики</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2>8-бітна міні-гра «Танчики» (Battle City)</h2>
+        <p><strong>Керування:</strong> Стрілки або <b>W A S D</b> — рух, <b>Пробіл</b> — постріл. Знищуйте ворожі танки та захищайте штаб внизу!</p>
+
+        <div class="game-wrapper">
+            <div style="margin-bottom: 10px; font-size: 1.1rem;">
+                Рахунок: <strong id="score">0</strong> | Статус: <strong id="gameStatus">Бій триває</strong>
+            </div>
+            <canvas id="gameCanvas" width="416" height="416"></canvas>
+            <div class="controls">
+                <button class="btn" id="restartGame">🔄 Нова гра</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Лабораторна робота №5 (Бонус) | Виконував Яблуновський І. Є.</p>
+    </footer>
+
+    <script src="game.js"></script>
+</body>
+</html>
