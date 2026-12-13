@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Жарти</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Жарти зв'язані з танками</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="jokes.html">Жарти</a></li>
+            <li><a href="survey.php">Опитування</a></li>
+            <li><a href="animation.html">Полігон (JS)</a></li>
+            <li><a href="game.html">8-біт Танчики</a></li>
+            <li><a href="index.html" class="active">Головна (Leopard 2)</a></li>
+            <li><a href="ww2.html">Друга світова</a></li>
+            <li><a href="coldwar.html">Холодна війна</a></li>
+            <li><a href="modern.html">Майбутнє (KF51)</a></li>
+            <li><a href="evolution.html">Еволюція</a></li>
+        </ul>
+    </nav>
+
+ <div class="container">
+        <h2>Випадковий жарт із сервера (AJAX)</h2>
+        <p>Натисніть кнопку, щоб завантажити випадковий жарт із файлу <code>jokes.txt</code> без перезавантаження сторінки.</p>
+
+        <button id="btnJoke" class="btn" style="margin: 15px 0;">🎲 Отримати жарт</button>
+
+        <div id="jokeBox" class="card">
+            Натисніть на кнопку вище, щоб завантажити жарт...
+        </div>
+    </div>
+
+    <footer>
+        <p>Лабораторна робота №7 | Виконував Яблуновський І. Є.</p>
+    </footer>
+
+    <script>
+        document.getElementById("btnJoke").addEventListener("click", function () {
+            // 1. Створюємо об'єкт XMLHttpRequest
+            let xhttp = new XMLHttpRequest();
+
+            // 2. Описуємо, що робити, коли прийде відповідь від сервера
+            xhttp.onreadystatechange = function () {
+                // readyState == 4 (запит завершено), status == 200 (файл успішно знайдено)
+                if (this.readyState == 4 && this.status == 200) {
+                    // Розбиваємо весь текст файлу на масив рядків за символом переносу \n
+                    let lines = this.responseText.split("\n");
+
+                    // Прибираємо порожні рядки (наприклад, якщо в кінці файлу є зайвий Enter)
+                    lines = lines.filter(function (line) {
+                        return line.trim() !== "";
+                    });
+
+                    // Обираємо випадковий індекс від 0 до довжини масиву - 1
+                    let randomIndex = Math.floor(Math.random() * lines.length);
+
+                    // Виводимо випадковий жарт у блок на сторінці
+                    document.getElementById("jokeBox").textContent = lines[randomIndex];
+                }
+            };
+
+            // 3. Налаштовуємо GET-запит до файлу jokes.txt (true = асинхронно)
+            xhttp.open("GET", "jokes.txt", true);
+
+            // 4. Відправляємо запит на сервер
+            xhttp.send();
+        });
+    </script>
+
+</body>
+</html>
